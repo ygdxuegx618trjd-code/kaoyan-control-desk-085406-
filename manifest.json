@@ -1,0 +1,16 @@
+{
+  "name": "控制工程考研工作台 · 085406",
+  "short_name": "控工考研台",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1b3a5c",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#1b3a5c"/>
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="#8ec5fc" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.65"/>
+  <!-- 阶跃响应曲线 -->
+  <path d="M22 92 L34 92 C42 92, 46 34, 58 34 C66 34, 70 54, 80 48 C88 43, 94 49, 108 48" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 稳态虚线 -->
+  <line x1="22" y1="48" x2="108" y2="48" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"/>
+  <!-- 底部标识 -->
+  <text x="64" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="1.5">085406</text>
+</svg>
