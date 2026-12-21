@@ -1,10 +1,12 @@
-const CACHE_NAME = "ctrl-kaoyan-desk:v2";
+const CACHE_NAME = "ctrl-kaoyan-desk:v3";
 const ASSETS = [
   "./",
   "index.html",
   "manifest.json",
   "icon.svg",
   "css/app.css",
+  "assets/bg-neu.jpg",
+  "assets/bg-sia.jpg",
   "js/data.js",
   "js/db.js",
   "js/sync.js",

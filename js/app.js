@@ -45,6 +45,7 @@ function applyTheme() {
   r.setProperty("--acc", t.accent);
   r.setProperty("--paper", t.paper);
   r.setProperty("--hl", t.hl);
+  r.setProperty("--hero-bg", t.heroBg || "url('../assets/bg-neu.jpg')");
 }
 
 function toast(msg) {
@@ -199,8 +200,18 @@ function renderNav() {
       <div style="margin-top:4px"><button class="btn sm" style="width:100%" data-act="syncNowBtn">🔄 立即同步</button></div>
     </div>
   `;
-  $("#tabbar").innerHTML = NAVS.map(n =>
-    `<button class="${ui.view === n.id ? "on" : ""}" data-nav="${n.id}"><span>${n.icon}</span><span>${n.short}</span></button>`
+  $("#mHeader").innerHTML = `
+    <div class="mh-left">
+      <img src="icon.svg" alt="085406" />
+      <b>${esc(t.school)}</b>
+    </div>
+    <div class="mh-acts">
+      <button class="btn sm" data-act="syncNowBtn" title="同步">🔄 同步</button>
+      <button class="btn sm ${ui.view === "settings" ? "pri" : ""}" data-nav="settings" title="设置">⚙️</button>
+    </div>
+  `;
+  $("#tabbar").innerHTML = NAVS.slice(0, 6).map(n =>
+    `<button class="${ui.view === n.id ? "on" : ""}" data-nav="${n.id}"><span class="ic">${n.icon}</span><span>${n.short}</span></button>`
   ).join("");
 }
 
@@ -255,7 +266,7 @@ function viewHome() {
         }).join("")}
       </div>
 
-      <div class="card">
+      <div class="quick-banner">
         <div class="card-head">
           <h2>快速行动</h2>
           <button class="btn sm pri" data-act="newMistake">+ 拍错题</button>

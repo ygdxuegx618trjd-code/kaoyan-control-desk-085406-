@@ -34,8 +34,9 @@ export const THEMES = {
     motto: "自强不息 · 知行合一",
     primary: "#1b3a5c",
     accent: "#d97706",
-    paper: "#f4f7fb",
-    hl: "#fde68a"
+    paper: "#f3f6fb",
+    hl: "#fde68a",
+    heroBg: "url('../assets/bg-neu.jpg')"
   },
   sia: {
     name: "沈自所 · 深空控",
@@ -43,8 +44,9 @@ export const THEMES = {
     motto: "献身 · 求实 · 协作 · 创新",
     primary: "#0f2d4a",
     accent: "#0ea5e9",
-    paper: "#f2f6fa",
-    hl: "#bae6fd"
+    paper: "#f1f5f9",
+    hl: "#bae6fd",
+    heroBg: "url('../assets/bg-sia.jpg')"
   },
   paper: {
     name: "暖纸手账",
@@ -52,8 +54,9 @@ export const THEMES = {
     motto: "沉心静气 · 稳态归零",
     primary: "#5b4636",
     accent: "#c2410c",
-    paper: "#fbf8f1",
-    hl: "#fef08a"
+    paper: "#faf7f2",
+    hl: "#fef08a",
+    heroBg: "url('../assets/bg-neu.jpg')"
   },
   forest: {
     name: "松林自习室",
@@ -61,8 +64,9 @@ export const THEMES = {
     motto: "步步收敛 · 终达稳态",
     primary: "#1f513f",
     accent: "#ca8a04",
-    paper: "#f4f8f5",
-    hl: "#d9f99d"
+    paper: "#f3f7f4",
+    hl: "#d9f99d",
+    heroBg: "url('../assets/bg-sia.jpg')"
   }
 };
 
