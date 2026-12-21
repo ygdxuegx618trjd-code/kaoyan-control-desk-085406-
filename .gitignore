@@ -1,0 +1,4 @@
+data/
+*.sqlite3
+server.log
+__pycache__/
