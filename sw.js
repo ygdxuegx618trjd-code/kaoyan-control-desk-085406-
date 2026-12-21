@@ -1,4 +1,4 @@
-const CACHE_NAME = "ctrl-kaoyan-desk:v3";
+const CACHE_NAME = "ctrl-kaoyan-desk:v4";
 const ASSETS = [
   "./",
   "index.html",

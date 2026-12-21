@@ -1,5 +1,5 @@
 import {
-  SUBJ, SK, STATUS, WEIGHT, INTERVALS, REASONS, CTRL_TAGS,
+  SUBJ, SK, STATUS, WEIGHT, INTERVALS, REASONS, TAGS_BY_SUBJ, CTRL_TAGS,
   THEMES, QUOTES, DEFAULT_SCHOOL_LINES, KB, DEFAULT_SETTINGS
 } from "./data.js";
 import { DB } from "./db.js";
@@ -422,6 +422,14 @@ function viewKB() {
   `;
 }
 
+function tagsForSubj(s) {
+  const base = s && s !== "all" ? (TAGS_BY_SUBJ[s] || []) : CTRL_TAGS;
+  const used = DB.all("mistakes")
+    .filter(m => (!s || s === "all" || m.subj === s) && m.tag)
+    .map(m => m.tag);
+  return Array.from(new Set([...base, ...used]));
+}
+
 function getFilteredMistakes() {
   return DB.all("mistakes").filter(m => {
     if (ui.mSubj !== "all" && m.subj !== ui.mSubj) return false;
@@ -449,9 +457,9 @@ function viewMistakes() {
           ${SK.map(k => `<button class="chip ${ui.mSubj === k ? "on" : ""}" data-act="mSubj" data-s="${k}">${SUBJ[k].name}</button>`).join("")}
         </div>
         <div class="row">
-          <select id="mTagSel" style="width:170px">
+          <select id="mTagSel" style="width:205px">
             <option value="all">全部题型标签</option>
-            ${CTRL_TAGS.map(t => `<option value="${esc(t)}" ${ui.mTag === t ? "selected" : ""}>${esc(t)}</option>`).join("")}
+            ${tagsForSubj(ui.mSubj).map(t => `<option value="${esc(t)}" ${ui.mTag === t ? "selected" : ""}>${esc(t)}</option>`).join("")}
           </select>
           <label class="row small" style="cursor:pointer">
             <input type="checkbox" id="mOnlyTodo" ${ui.mOnlyTodo ? "checked" : ""} /> 仅看未掌握
@@ -877,23 +885,28 @@ document.addEventListener("click", async e => {
     DB.put("customKp", { subj: $("#nkSubj").value, ch: "个人补充考点", part: "自定义", name, hf: true });
     closeModal(); toast("已添加考点"); render();
   } else if (act === "mSubj") {
-    ui.mSubj = el.dataset.s; render();
+    ui.mSubj = el.dataset.s;
+    if (ui.mTag !== "all" && !tagsForSubj(ui.mSubj).includes(ui.mTag)) ui.mTag = "all";
+    render();
   } else if (act === "newMistake") {
+    const defSubj = ui.mSubj !== "all" ? ui.mSubj : "ctrl";
     openModal("录入错题", `
       <label class="lbl">科目</label>
-      <select id="mkSubj">${SK.map(k => `<option value="${k}" ${k === "ctrl" ? "selected" : ""}>${SUBJ[k].name}</option>`).join("")}</select>
+      <select id="mkSubj">${SK.map(k => `<option value="${k}" ${k === defSubj ? "selected" : ""}>${SUBJ[k].name}</option>`).join("")}</select>
       <label class="lbl">题目标题 / 考点简述</label>
       <input type="text" id="mkTitle" placeholder="例如：839 含虚轴极点奈奎斯特判据判断闭环稳定性" />
       <div class="grid-2">
         <div>
-          <label class="lbl">题型标签</label>
-          <select id="mkTag"><option value="">无</option>${CTRL_TAGS.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
+          <label class="lbl">题型标签（按科目切换）</label>
+          <select id="mkTag"><option value="">无</option>${tagsForSubj(defSubj).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
         </div>
         <div>
           <label class="lbl">主要错因</label>
           <select id="mkReason">${REASONS.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("")}</select>
         </div>
       </div>
+      <label class="lbl">或自定义题型标签（可选，填写则优先使用）</label>
+      <input type="text" id="mkCustomTag" placeholder="例如：839 综合大题 / 物理应用旋转体" />
       <label class="lbl">目标重做次数</label>
       <select id="mkRedo"><option value="2">二刷（2次）</option><option value="3">三刷（3次）</option></select>
       <label class="lbl">题目照片（可选，自动压缩存储）</label>
@@ -913,10 +926,11 @@ document.addEventListener("click", async e => {
       await DB.photoPut(photoId, dataUrl);
       ui.photoCache.set(photoId, dataUrl);
     }
+    const customTag = ($("#mkCustomTag")?.value || "").trim();
     DB.put("mistakes", {
       subj: $("#mkSubj").value,
       title,
-      tag: $("#mkTag").value,
+      tag: customTag || $("#mkTag").value,
       reason: $("#mkReason").value,
       redoTarget: Number($("#mkRedo").value) || 2,
       doneCount: 0,
@@ -1061,6 +1075,12 @@ document.addEventListener("input", e => {
 });
 
 document.addEventListener("change", async e => {
+  if (e.target.id === "mkSubj") {
+    const sel = $("#mkTag");
+    if (sel) {
+      sel.innerHTML = `<option value="">无</option>` + tagsForSubj(e.target.value).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    }
+  }
   if (e.target.id === "mTagSel") { ui.mTag = e.target.value; render(); }
   if (e.target.id === "mOnlyTodo") { ui.mOnlyTodo = e.target.checked; render(); }
   if (e.target.id === "importFile" && e.target.files[0]) {
